@@ -53,6 +53,19 @@ where email = '본인이메일@example.com';
 
 이후 다른 관리자 지정과 회원 승인은 `/admin` 화면에서 할 수 있습니다.
 
+## Railway 배포
+
+1. [railway.com](https://railway.com) → **New Project → Deploy from GitHub repo** → 이 저장소 선택
+2. 서비스의 **Variables**에 `.env.local`과 같은 3개 변수 등록
+   (`NEXT_PUBLIC_SITE_URL`은 발급받은 Railway 도메인, 예: `https://xxx.up.railway.app`)
+3. **Settings → Networking → Generate Domain**
+4. Supabase **Authentication → URL Configuration**
+   - Site URL: Railway 도메인
+   - Redirect URLs: `https://<Railway 도메인>/auth/callback` 추가
+
+`NEXT_PUBLIC_*` 변수는 빌드 시점에 코드에 들어가므로, 변수를 바꾸면 **Redeploy**해야 반영됩니다.
+`main` 브랜치에 푸시하면 자동으로 다시 배포됩니다.
+
 ## 구조
 
 ```
